@@ -43,6 +43,7 @@
         color: #005eb8;
         margin-bottom: 5px;
         font-weight: bold;
+        background-color: yellow;
       }
       #question-text {
         font-size: 50px;
@@ -121,6 +122,45 @@
         background: #dc322f;
         margin-top: 20px;
       }
+      /* Cursor pointer para halatang pwedeng i-click ang picture */
+      #question-image {
+        cursor: pointer;
+      }
+
+      /* Modal para sa malaking picture */
+      #image-modal {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.85);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        padding: 20px;
+      }
+
+      #image-modal img {
+        max-width: 92vw;
+        max-height: 88vh;
+        width: auto;
+        height: auto;
+        border-radius: 10px;
+        border: 3px solid #eee8d5;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+      }
+
+      #close-modal {
+        position: fixed;
+        top: 20px;
+        right: 30px;
+        background: #dc322f;
+        color: white;
+        font-size: 2rem;
+        line-height: 1;
+        padding: 8px 16px;
+        border-radius: 8px;
+        margin-top: 0;
+      }
     </style>
   </head>
   <body>
@@ -160,7 +200,12 @@
       </div>
 
       <!-- Question Image (Nakalabas agad kung may image) -->
-      <img id="question-image" class="hidden" alt="Question Image" />
+      <img
+        id="question-image"
+        class="hidden"
+        alt="Question Image"
+        onclick="openImageModal()"
+      />
 
       <div id="japanese-text"></div>
       <div id="question-text"></div>
@@ -255,6 +300,13 @@
       <button onclick="showPage('page-start')">RESTART</button>
     </div>
 
+    <div id="image-modal" class="hidden" onclick="closeImageModal(event)">
+      <button id="close-modal" type="button" onclick="closeImageModal()">
+        &times;
+      </button>
+      <img id="modal-image" alt="Enlarged Question Image" />
+    </div>
+
     <script>
       // Audio Setup
       const bgMusic = new Audio("assets/bg_music.mp3");
@@ -297,12 +349,6 @@
           aNormal: "It's 980 yen",
           img: "assets/imageQ/G5U6 Starting Out/q5.png",
         },
-        {
-          j: "How much is the total?",
-          qNormal: "全部でいくらですか。",
-          aNormal: "It's 4,900 yen",
-          img: "assets/imageQ/G5U6 Starting Out/q6.png",
-        },
 
         // {
         //   j: "2. さいがい",
@@ -341,6 +387,10 @@
         REVERSE: {
           img: "reverse.png",
           desc: "Students sitting down stand up while students standing up sit down <br>(すわっている人は立って、立っている人はすわってください。)",
+        },
+        EVERYONE: {
+          img: "everyone.png",
+          desc: "Everyone sits down<br>(全員が座る)",
         },
         // "REVERSE ROW": {
         //   img: "reverserow.png",
@@ -437,7 +487,11 @@
 
       function win() {
         chestSound.play().catch(() => {});
-        const keys = Object.keys(rewards);
+        const isLastQuestion =
+          currentQCount >= totalQuestions || currentPool.length === 0;
+        const keys = isLastQuestion
+          ? ["BOYS", "GIRLS", "ONLY ME", "EVERYONE"]
+          : Object.keys(rewards).filter((k) => k !== "EVERYONE");
         const randomKey = keys[Math.floor(Math.random() * keys.length)];
         const reward = rewards[randomKey];
 
@@ -517,6 +571,25 @@
           hintDisplay.classList.remove("hidden");
         }
         document.getElementById("btn-hint").classList.add("hidden");
+      }
+      function openImageModal() {
+        const qImg = document.getElementById("question-image");
+        const modalImg = document.getElementById("modal-image");
+        if (!qImg.src || qImg.classList.contains("hidden")) return;
+
+        modalImg.src = qImg.src;
+        document.getElementById("image-modal").classList.remove("hidden");
+      }
+
+      function closeImageModal(event) {
+        if (
+          !event ||
+          event.target.id === "image-modal" ||
+          event.target.id === "close-modal"
+        ) {
+          document.getElementById("image-modal").classList.add("hidden");
+          document.getElementById("modal-image").src = "";
+        }
       }
 
       function stopTimer() {
