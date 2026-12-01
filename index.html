@@ -333,7 +333,7 @@
         },
         {
           j: "What does Sophia's grandfather want?",
-          qNormal: "博ソフィアのおじいさんは何がほしいですか。",
+          qNormal: "博ソフィアのおじいさんは何がほしいですか。物館",
           aNormal: "He wants a fried noodles and green tea",
           img: "assets/imageQ/G5U6 Starting Out/q3.png",
         },
@@ -390,11 +390,19 @@
         },
         EVERYONE: {
           img: "everyone.png",
-          desc: "Everyone sits down<br>(全員が座る)",
+          desc: "Everyone is the champion. Everyone can sit down<br>(みんながチャンピオンです。全員が座る)",
         },
-          CHAMPION: {
+        CHAMPION: {
           img: "champion.png",
-          desc: "Everyone stands up except the person who answered<br>(答えた人以外は、全員が立つ)",
+          desc: "Congratulations! You are the champion.<br>(おめでとう！あなたがチャンピオンです。全員が座る)",
+        },
+        GIRLSCHAMPION: {
+          img: "girlschampion.png",
+          desc: "Everyone stands up except the person who answered<br>(女の子はみんなチャンピオンです。全員が座る)",
+        },
+        BOYSCHAMPION: {
+          img: "boyschampion.png",
+          desc: "Everyone stands up except the person who answered<br>(男の子はみんなチャンピオンです。全員が座る)",
         },
         // "REVERSE ROW": {
         //   img: "reverserow.png",
@@ -494,8 +502,14 @@
         const isLastQuestion =
           currentQCount >= totalQuestions || currentPool.length === 0;
         const keys = isLastQuestion
-          ? ["BOYS", "GIRLS", "CHAMPION", "EVERYONE"]
-          : Object.keys(rewards).filter((k) => k !== "EVERYONE" && k !== "CHAMPION");
+          ? ["BOYSCHAMPION", "GIRLSCHAMPION", "CHAMPION", "EVERYONE"]
+          : Object.keys(rewards).filter(
+              (k) =>
+                k !== "EVERYONE" &&
+                k !== "BOYSCHAMPION" &&
+                k !== "GIRLSCHAMPION" &&
+                k !== "CHAMPION",
+            );
         const randomKey = keys[Math.floor(Math.random() * keys.length)];
         const reward = rewards[randomKey];
 
