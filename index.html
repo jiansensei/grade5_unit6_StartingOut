@@ -502,12 +502,12 @@
         const isLastQuestion =
           currentQCount >= totalQuestions || currentPool.length === 0;
         const keys = isLastQuestion
-          ? ["BOYSCHAMPION", "GIRLSCHAMPION", "CHAMPION", "EVERYONE"]
+          ? ["BOYS CHAMPION", "GIRLS CHAMPION", "CHAMPION", "EVERYONE"]
           : Object.keys(rewards).filter(
               (k) =>
                 k !== "EVERYONE" &&
-                k !== "BOYSCHAMPION" &&
-                k !== "GIRLSCHAMPION" &&
+                k !== "BOYS CHAMPION" &&
+                k !== "GIRLS CHAMPION" &&
                 k !== "CHAMPION",
             );
         const randomKey = keys[Math.floor(Math.random() * keys.length)];
